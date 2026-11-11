@@ -1,3 +1,6 @@
+[user]
+	email = daru@localhost
+	name = Daru
 [includeIf "hasconfig:remote.*.url:git@ssh.dev.azure.com:*/**"]
 	path = ~/.config/git/siemens
 [includeIf "hasconfig:remote.*.url:https://codeberg.org/**"]
