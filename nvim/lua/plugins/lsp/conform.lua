@@ -67,6 +67,7 @@ return {
       jsonc = { "biome" },
       markdown = { "mdsf", "rumdl" },
       go = { "golangci-lint" },
+      cmake = { "gersemi" },
     },
     formatters = {
       shfmt = {

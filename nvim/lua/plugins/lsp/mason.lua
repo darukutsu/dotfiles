@@ -144,6 +144,7 @@ return { -- MASON, formatter/linter, debugger, lsp
         -- Formatter
         "asmfmt",
         "clang_format",
+        "gersemi", -- cmake
         "mdsf", -- codeblock only, probably needs setup
         "rumdl", -- markdown lint and format
         --"mdformat", -- some codeblock and rest of markdown
