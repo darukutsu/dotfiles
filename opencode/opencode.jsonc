@@ -98,9 +98,9 @@
   "plugins": [
     //"oh-my-openagent",
     //"oh-my-opencode-slim@latest", // simpler to setup
-    "@tarquinen/opencode-dcp@3.2.0",
+    "@tarquinen/opencode-dcp@3.2.1",
     "opencode-ntfy.sh@1.2.3",
-    "opencode-models-discovery@2.1.0", // remove this once opencode releases official local discovery
+    "opencode-models-discovery@2.1.2", // remove this once opencode releases official local discovery
     //"opencode-mem", // interesting idea but not sure if worth
     //"opencode/pty@0.4.0", // anomalyco - libghostty dependent
     { "package": "opencode-pty/v2" },
@@ -117,7 +117,7 @@
       }
     }
   ],
-  // NOTE because we use dcp we dont need this
+  // NOTE because we use dcp we dont need this, tbf dcp needs more testing in my setup
   "compaction": {
     "auto": false
     //   "keep": {
