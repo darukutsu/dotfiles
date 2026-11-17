@@ -103,13 +103,19 @@
     "opencode-models-discovery@2.1.0", // remove this once opencode releases official local discovery
     //"opencode-mem", // interesting idea but not sure if worth
     //"opencode/pty@0.4.0", // anomalyco - libghostty dependent
-    { "package": "opencode-pty/v2" }
+    { "package": "opencode-pty/v2" },
     //"opencode-plugin-auto-update" // look for integrated solution
-    //"@jfrog/opencode-jfrog-plugin@0.3.0", // causes duplication of .opencode
+    //"@jfrog/opencode-jfrog-plugin@0.3.4" // causes duplication of .opencode
     //"opencode-worktree" maybe if automation is preferred
     // NOTE create/look4 skill/mcp/agent for citing
     //"opencode-websearch-cited@1.2.0", // trash because uses internal opencode search and not custom searxng
     //"./plugins/caveman/plugin.js" // i don't like this way of installation besides not usefull for local-models
+    {
+      "package": "./plugins/skill-downloader",
+      "options": {
+        "githubToken": "{env:GITHUB_ACCESS_TOKEN}"
+      }
+    }
   ],
   // NOTE because we use dcp we dont need this
   "compaction": {
@@ -121,7 +127,8 @@
   },
   "skills": [
     "https://github.com/mattpocock/skills",
-    "https://github.com/garrytan/gstack",
+    // toolset not skill
+    //"https://github.com/garrytan/gstack",
     "https://github.com/mukul975/anthropic-cybersecurity-skills",
     "https://github.com/anthropics/skills"
   ],
