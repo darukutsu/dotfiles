@@ -29,7 +29,7 @@
     { "action": "provider.use", "resource": "hento", "effect": "allow" },
     { "action": "mcp.use", "resource": "mcphub-firecrawl", "effect": "allow" },
     { "action": "mcp.use", "resource": "mcphub-context7", "effect": "allow" }
-    //{ "action": "skill.use", "resource": "*", "effect": "allow" },
+    //{ "action": "skill.use", "resource": "*", "effect": "allow" }
     //{ "action": "plugin.use", "resource": "*", "effect": "allow" }
   ],
   "permissions": [
@@ -40,11 +40,20 @@
     { "action": "glob", "resource": "*", "effect": "allow" },
     { "action": "list", "resource": "*", "effect": "allow" },
     { "action": "lsp", "resource": "*", "effect": "allow" },
-    { "action": "skill", "resource": "*", "effect": "allow" },
     { "action": "todowrite", "resource": "*", "effect": "allow" },
     { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "question", "resource": "*", "effect": "allow" },
     //"subagent": {},
+
+    // SKILLS
+    // protects from loading every skill to prompt
+    //
+    // set next line in skill metadata this so skill wouldn't be loaded
+    // disable-model-invocation: true
+    { "action": "skill", "resource": "*", "effect": "deny" },
+    { "action": "skill", "resource": "cave*", "effect": "deny" },
+    { "action": "skill", "resource": "cloudflare*", "effect": "deny" },
+    { "action": "skill", "resource": "grilling*", "effect": "ask" },
 
     // SHELL
     { "action": "shell", "resource": "*", "effect": "ask" },
