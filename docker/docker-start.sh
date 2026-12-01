@@ -25,10 +25,10 @@ update_container() {
   # NOTE: updates and runs container
 
   while ! ping -c1 8.8.8.8; do :; done
-  docker-compose -f "$path" down
+  docker compose -f "$path" down
   # destructive operation be sure you have backup of your data
-  docker-compose -f "$path" pull && docker-compose -f "$path" up -d && docker image prune -af
-  #docker-compose -f "$path" pull && docker image prune -af && docker-compose -f "$path" up -d
+  docker compose -f "$path" pull && docker compose -f "$path" up -d && docker image prune -af
+  #docker compose -f "$path" pull && docker image prune -af && docker compose -f "$path" up -d
 }
 
 case "$1" in
@@ -63,5 +63,5 @@ update-force)
 esac
 
 if [ -z "$2" ]; then
-  docker-compose -f "$path" up
+  docker compose -f "$path" up
 fi
