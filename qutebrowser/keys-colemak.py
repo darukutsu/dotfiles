@@ -359,6 +359,7 @@ config.bind(
 )
 config.bind("yp", "hint code userscript code_select.py")
 config.bind("yf", "hint links yank")
+config.bind("yi", "hint images yank")
 # config.bind('yt', 'yank title')
 # config.bind('yy', 'yank')
 
