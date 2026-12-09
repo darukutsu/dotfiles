@@ -26,7 +26,7 @@
     //{ "action": "provider.use", "resource": "anthropic", "effect": "allow" },
     //{ "action": "provider.use", "resource": "google", "effect": "allow" },
     //{ "action": "provider.use", "resource": "copilot", "effect": "allow" },
-    { "action": "provider.use", "resource": "hento", "effect": "allow" },
+    { "action": "provider.use", "resource": "hento*", "effect": "allow" },
     { "action": "mcp.use", "resource": "mcphub-firecrawl", "effect": "allow" },
     { "action": "mcp.use", "resource": "mcphub-context7", "effect": "allow" }
     //{ "action": "skill.use", "resource": "*", "effect": "allow" }
@@ -136,12 +136,25 @@
   },
   "skills": [
     "https://github.com/mattpocock/skills",
-    // toolset not skill
-    //"https://github.com/garrytan/gstack",
+    "https://github.com/garrytan/gstack",
     "https://github.com/mukul975/anthropic-cybersecurity-skills",
-    "https://github.com/anthropics/skills"
+    "https://github.com/anthropics/skills",
+    "https://github.com/cursor/plugins"
   ],
   "providers": {
+    "hento-strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "hento-strata",
+      "settings": {
+        // TODO: public url
+        "baseURL": "http://server.lan:8686/v1",
+        "apiKey": "{env:HENTO_STRATA_API_KEY}",
+        "modelsDiscovery": {
+          "enabled": true,
+          "smartModelName": false
+        }
+      }
+    },
     "ollama": {
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "Ollama (local)",
