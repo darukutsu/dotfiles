@@ -146,8 +146,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "hento-strata",
       "settings": {
-        // TODO: public url
-        "baseURL": "http://server.lan:8686/v1",
+        "baseURL": "https://strata.hento.org/v1",
         "apiKey": "{env:HENTO_STRATA_API_KEY}",
         "modelsDiscovery": {
           "enabled": true,
