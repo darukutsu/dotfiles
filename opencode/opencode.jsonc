@@ -124,7 +124,8 @@
       "options": {
         "githubToken": "{env:GITHUB_ACCESS_TOKEN}"
       }
-    }
+    },
+    { "package": "./plugins/model-unloader" }
   ],
   // NOTE because we use dcp we dont need this, tbf dcp needs more testing in my setup
   "compaction": {
@@ -151,6 +152,9 @@
         "modelsDiscovery": {
           "enabled": true,
           "smartModelName": false
+        },
+        "unload": {
+          "strategy": "strata"
         }
       }
     },
@@ -163,6 +167,9 @@
           "enabled": true,
           "smartModelName": false,
           "modelInfoFormat": "ollama"
+        },
+        "unload": {
+          "strategy": "ollama"
         }
       }
     },
@@ -181,6 +188,9 @@
           //"filterNonChat": true,
           "smartModelName": false,
           "modelInfoFormat": "localai"
+        },
+        "unload": {
+          "strategy": "localai"
         }
       }
     }

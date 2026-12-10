@@ -68,6 +68,7 @@ m:/run/media/;
 M:/mnt/;
 n:$HOME/.config/nnn/;
 N:$HOME/.config/nvim/;
+o:$HOME/.config/opencode/;
 p:$HOME/Pictures/;
 P:$HOME/Public;
 q:$HOME/.config/qutebrowser/;
