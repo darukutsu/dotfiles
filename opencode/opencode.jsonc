@@ -107,9 +107,9 @@
   "plugins": [
     //"oh-my-openagent",
     //"oh-my-opencode-slim@latest", // simpler to setup
-    "@tarquinen/opencode-dcp@3.2.1",
+    "@tarquinen/opencode-dcp@3.2.2",
     "opencode-ntfy.sh@1.2.3",
-    "opencode-models-discovery@2.1.2", // remove this once opencode releases official local discovery
+    "opencode-models-discovery@2.4.2",
     //"opencode-mem", // interesting idea but not sure if worth
     //"opencode/pty@0.4.0", // anomalyco - libghostty dependent
     { "package": "opencode-pty/v2" },
@@ -158,7 +158,12 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "Ollama (local)",
       "settings": {
-        "baseURL": "http://ollama.ai.lan/v1"
+        "baseURL": "http://ollama.ai.lan/v1",
+        "modelsDiscovery": {
+          "enabled": true,
+          "smartModelName": false,
+          "modelInfoFormat": "ollama"
+        }
       }
     },
     "hento": {
@@ -174,7 +179,8 @@
           //"modelInfoFormat": "litellm",
           //"modelInfoEndpoint": "/v1/models/capabilities",
           //"filterNonChat": true,
-          "smartModelName": false
+          "smartModelName": false,
+          "modelInfoFormat": "localai"
         }
       }
     }
