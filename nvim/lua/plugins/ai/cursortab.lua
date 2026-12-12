@@ -1,9 +1,16 @@
+--function RunOllamaCompletion(cursor)
+--    local model = cursor:match("[^[:space:]]+") or "" -- Gets the word under the cursor
+--    if not model then return nil end
+--    return vim.fn.system('curl -s http://ollama.ai.lan/api/generate -d "{\\"model\\": \\"' .. model .. '\\", \\"keep_alive\\": 0}"')
+--end
+
 return {
   "cursortab/cursortab.nvim",
   lazy = false, -- The server is already lazy loaded
   build = "cd server && go build",
   config = function()
     require("cursortab").setup({
+      enabled = false,
       provider = {
         -- TODO: make this runtime decidable
         -- curl http://ollama.ai.lan/api/ps
@@ -14,7 +21,6 @@ return {
         url = "http://ollama.ai.lan",
         --api_key_env = "",
         completion_path = "/v1/completions",
-        privacy_mode = true,
       },
       keymaps = {
         accept = "<C-tab>",
