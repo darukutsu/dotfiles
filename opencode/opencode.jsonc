@@ -29,6 +29,7 @@
     { "action": "*", "resource": "*", "effect": "ask" },
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*", "effect": "ask" },
+    //{ "action": "edit", "resource": "/tmp/*", "effect": "allow" },
     { "action": "grep", "resource": "*", "effect": "allow" },
     { "action": "glob", "resource": "*", "effect": "allow" },
     { "action": "list", "resource": "*", "effect": "allow" },
@@ -36,6 +37,8 @@
     { "action": "todowrite", "resource": "*", "effect": "allow" },
     { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "question", "resource": "*", "effect": "allow" },
+    //{ "action": "external_directory", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/*", "effect": "allow" },
     //"subagent": {},
 
     // SKILLS
@@ -55,6 +58,8 @@
     //{ "action": "shell", "resource": "bash *", "effect": "allow"},
     { "action": "shell", "resource": "cat *", "effect": "allow" },
     { "action": "shell", "resource": "col *", "effect": "allow" },
+    //{ "action": "shell", "resource": "cp * /tmp/*", "effect": "allow" },
+    //{ "action": "shell", "resource": "mv * /tmp/*", "effect": "allow" },
     { "action": "shell", "resource": "curl *", "effect": "allow" },
     { "action": "shell", "resource": "cut *", "effect": "allow" },
     { "action": "shell", "resource": "df *", "effect": "allow" },
@@ -72,6 +77,7 @@
     { "action": "shell", "resource": "head *", "effect": "allow" },
     { "action": "shell", "resource": "hexdump *", "effect": "allow" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "opencode *", "effect": "allow" },
     { "action": "shell", "resource": "printf *", "effect": "allow" },
     { "action": "shell", "resource": "sed *", "effect": "allow" },
     { "action": "shell", "resource": "seq *", "effect": "allow" },
@@ -328,6 +334,8 @@
     "plan": {
       "permissions": [
         { "action": "shell", "resource": "sed -i *", "effect": "deny" },
+        { "action": "shell", "resource": "jq -i *", "effect": "deny" },
+        { "action": "shell", "resource": "jq --in-place *", "effect": "deny" },
         { "action": "shell", "resource": "find * -delete *", "effect": "deny" },
         { "action": "shell", "resource": "find * -exec *", "effect": "deny" },
         { "action": "shell", "resource": "find * -ok *", "effect": "deny" },
