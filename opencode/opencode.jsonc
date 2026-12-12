@@ -1,8 +1,4 @@
 {
-  // around 8k context - default
-  // around 44k context - with mcps
-  // around 34k context - with mcphubonly
-  // around 14k context - without mcps
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
   "update": "notify",
@@ -10,16 +6,14 @@
   "formatter": {
     // add here custom formatters for stuff like fstab...
   },
-  "websearch": false,
-  //"websearch": {
-  //  "provider": "random",
-  //},
-  //"media": {
-  //  "image": {
-  //    "max_height": 1000,
-  //    "max_width": 1000,
-  //  },
-  //},
+  "websearch": false, // we use our mcps instead
+  "media": {
+    "image": {
+      "auto_resize": true,
+      "max_height": 5000,
+      "max_width": 5000
+    }
+  },
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     //{ "action": "provider.use", "resource": "openai", "effect": "allow" },
@@ -61,12 +55,14 @@
     { "action": "shell", "resource": "basename *", "effect": "allow" },
     //{ "action": "shell", "resource": "bash *", "effect": "allow"},
     { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "col *", "effect": "allow" },
     { "action": "shell", "resource": "curl *", "effect": "allow" },
     { "action": "shell", "resource": "cut *", "effect": "allow" },
     { "action": "shell", "resource": "df *", "effect": "allow" },
     { "action": "shell", "resource": "diff *", "effect": "allow" },
     { "action": "shell", "resource": "dirname *", "effect": "allow" },
     { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "exiftool *", "effect": "allow" },
     { "action": "shell", "resource": "find *", "effect": "allow" },
     { "action": "shell", "resource": "file *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
@@ -75,6 +71,7 @@
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "grep *", "effect": "allow" },
     { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "hexdump *", "effect": "allow" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "shell", "resource": "printf *", "effect": "allow" },
     { "action": "shell", "resource": "sed *", "effect": "allow" },
@@ -82,6 +79,7 @@
     //{ "action": "shell", "resource": "sh", "effect": "allow"},
     { "action": "shell", "resource": "sleep *", "effect": "allow" },
     { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "strings *", "effect": "allow" },
     { "action": "shell", "resource": "tail *", "effect": "allow" },
     { "action": "shell", "resource": "tr *", "effect": "allow" },
     { "action": "shell", "resource": "wc *", "effect": "allow" },
@@ -98,27 +96,18 @@
   ],
   // External programs that would be cool to integrate as plugin
   //"@th0rgal/ralph-wiggum"
-  //"JuliusBrussee/caveman" -- git clone official repo and then install it manually however it mangles with comments
+  //"JuliusBrussee/caveman" -- git installation, however for low cost models almost useless, doesn't seem to affect thinking process
   //"graphifyy"
-  //"darrenhinde/OpenAgentsControl" opencode-mem + oh-my-openagent simple-manual
-  // https://github.com/Randroids-Dojo/ManageSkills
-  // NOTE: opencode as of 1.18.23 doesn't have auto update mechanism,
-  // manually remove cache and pin version
   "plugins": [
-    //"oh-my-openagent",
-    //"oh-my-opencode-slim@latest", // simpler to setup
-    "@tarquinen/opencode-dcp@3.2.2",
-    "opencode-ntfy.sh@1.2.3",
+    "oh-my-opencode-slim",
+    //"@tarquinen/opencode-dcp", // trying automatic compression again
+    "opencode-ntfy.sh",
     "opencode-models-discovery@2.4.2",
     //"opencode-mem", // interesting idea but not sure if worth
-    //"opencode/pty@0.4.0", // anomalyco - libghostty dependent
-    { "package": "opencode-pty/v2" },
-    //"opencode-plugin-auto-update" // look for integrated solution
-    //"@jfrog/opencode-jfrog-plugin@0.3.4" // causes duplication of .opencode
-    //"opencode-worktree" maybe if automation is preferred
+    "opencode-pty/v2",
+    //"@jfrog/opencode-jfrog-plugin", // causes duplication of .opencode
     // NOTE create/look4 skill/mcp/agent for citing
     //"opencode-websearch-cited@1.2.0", // trash because uses internal opencode search and not custom searxng
-    //"./plugins/caveman/plugin.js" // i don't like this way of installation besides not usefull for local-models
     {
       "package": "./plugins/skill-downloader",
       "options": {
@@ -129,11 +118,12 @@
   ],
   // NOTE because we use dcp we dont need this, tbf dcp needs more testing in my setup
   "compaction": {
-    "auto": false
-    //   "keep": {
-    //     "tokens": 64000,
-    //   },
-    //   "buffer": 100000,
+    "auto": true,
+    "background": true,
+    "keep": {
+      "tokens": 64000
+    },
+    "buffer": "15%"
   },
   "skills": [
     "https://github.com/mattpocock/skills",
@@ -143,51 +133,17 @@
     "https://github.com/cursor/plugins"
   ],
   "providers": {
-    "hento-strata": {
-      "package": "@opencode/ai/providers/openai-compatible",
-      "name": "hento-strata",
-      "settings": {
-        "baseURL": "https://strata.hento.org/v1",
-        "apiKey": "{env:HENTO_STRATA_API_KEY}",
-        "modelsDiscovery": {
-          "enabled": true,
-          "smartModelName": false
-        },
-        "unload": {
-          "strategy": "strata"
-        }
-      }
-    },
-    "ollama": {
-      "package": "@opencode/ai/providers/openai-compatible",
-      "name": "Ollama (local)",
-      "settings": {
-        "baseURL": "http://ollama.ai.lan/v1",
-        "modelsDiscovery": {
-          "enabled": true,
-          "smartModelName": false,
-          "modelInfoFormat": "ollama"
-        },
-        "unload": {
-          "strategy": "ollama"
-        }
-      }
-    },
     "hento": {
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "hento.org",
       "settings": {
-        // have to put it here because otherwise it won't recognize as provider
         "apiKey": "{env:HENTO_AI_API_KEY}",
         "baseURL": "https://ai.hento.org/v1",
         "modelsDiscovery": {
           "enabled": true,
-          // NOTE doesn't seem to filter
-          //"modelInfoFormat": "litellm",
-          //"modelInfoEndpoint": "/v1/models/capabilities",
-          //"filterNonChat": true,
           "smartModelName": false,
-          "modelInfoFormat": "localai"
+          "modelInfoFormat": "localai",
+          "filterNonChat": true
         },
         "unload": {
           "strategy": "localai"
