@@ -21,8 +21,7 @@
     //{ "action": "provider.use", "resource": "google", "effect": "allow" },
     //{ "action": "provider.use", "resource": "copilot", "effect": "allow" },
     { "action": "provider.use", "resource": "hento*", "effect": "allow" },
-    { "action": "mcp.use", "resource": "mcphub-firecrawl", "effect": "allow" },
-    { "action": "mcp.use", "resource": "mcphub-context7", "effect": "allow" }
+    { "action": "mcp.use", "resource": "*", "effect": "allow" }
     //{ "action": "skill.use", "resource": "*", "effect": "allow" }
     //{ "action": "plugin.use", "resource": "*", "effect": "allow" }
   ],
@@ -85,14 +84,87 @@
     { "action": "shell", "resource": "wc *", "effect": "allow" },
     //{ "action": "shell", "resource": "xargs", "effect": "allow"},
 
-    // MCPs allows
-    { "action": "mcphub_smart", "resource": "*", "effect": "allow" },
-    { "action": "mcphub_firecrawl", "resource": "*", "effect": "allow" },
-    { "action": "mcphub_searxng", "resource": "*", "effect": "allow" },
-    { "action": "mcphub_context7", "resource": "*", "effect": "allow" },
-    { "action": "mcphub_whois", "resource": "*", "effect": "allow" },
-    { "action": "mcphub_translate", "resource": "*", "effect": "allow" },
-    { "action": "cloudflare*", "resource": "*", "effect": "ask" }
+    // READ-ONLY ADDITIONS (print/inspect only, never write)
+    // process / system inspection
+    { "action": "shell", "resource": "ps *", "effect": "allow" },
+    { "action": "shell", "resource": "pgrep *", "effect": "allow" },
+    { "action": "shell", "resource": "pidof *", "effect": "allow" },
+    { "action": "shell", "resource": "lsof *", "effect": "allow" },
+    { "action": "shell", "resource": "free *", "effect": "allow" },
+    { "action": "shell", "resource": "vmstat *", "effect": "allow" },
+    { "action": "shell", "resource": "iostat *", "effect": "allow" },
+    { "action": "shell", "resource": "lscpu *", "effect": "allow" },
+    { "action": "shell", "resource": "lsblk *", "effect": "allow" },
+    { "action": "shell", "resource": "lsmod *", "effect": "allow" },
+    { "action": "shell", "resource": "lsusb *", "effect": "allow" },
+    { "action": "shell", "resource": "lspci *", "effect": "allow" },
+    { "action": "shell", "resource": "uname *", "effect": "allow" },
+    { "action": "shell", "resource": "hostname *", "effect": "allow" },
+    { "action": "shell", "resource": "whoami *", "effect": "allow" },
+    { "action": "shell", "resource": "id *", "effect": "allow" },
+    { "action": "shell", "resource": "groups *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd *", "effect": "allow" },
+    { "action": "shell", "resource": "date *", "effect": "allow" },
+    { "action": "shell", "resource": "uptime *", "effect": "allow" },
+    { "action": "shell", "resource": "w *", "effect": "allow" },
+    { "action": "shell", "resource": "last *", "effect": "allow" },
+    { "action": "shell", "resource": "users *", "effect": "allow" },
+    { "action": "shell", "resource": "getent *", "effect": "allow" },
+    // network inspection
+    { "action": "shell", "resource": "ss *", "effect": "allow" },
+    { "action": "shell", "resource": "netstat *", "effect": "allow" },
+    { "action": "shell", "resource": "ping *", "effect": "allow" },
+    { "action": "shell", "resource": "traceroute *", "effect": "allow" },
+    { "action": "shell", "resource": "dig *", "effect": "allow" },
+    { "action": "shell", "resource": "nslookup *", "effect": "allow" },
+    { "action": "shell", "resource": "host *", "effect": "allow" },
+    // file metadata / hashes (read-only)
+    { "action": "shell", "resource": "stat *", "effect": "allow" },
+    { "action": "shell", "resource": "realpath *", "effect": "allow" },
+    { "action": "shell", "resource": "readlink *", "effect": "allow" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "tree *", "effect": "allow" },
+    { "action": "shell", "resource": "md5sum *", "effect": "allow" },
+    { "action": "shell", "resource": "sha1sum *", "effect": "allow" },
+    { "action": "shell", "resource": "sha256sum *", "effect": "allow" },
+    { "action": "shell", "resource": "b2sum *", "effect": "allow" },
+    { "action": "shell", "resource": "cksum *", "effect": "allow" },
+    { "action": "shell", "resource": "cmp *", "effect": "allow" },
+    { "action": "shell", "resource": "xxd *", "effect": "allow" },
+    { "action": "shell", "resource": "od *", "effect": "allow" },
+    // text processing (read-only filters)
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
+    { "action": "shell", "resource": "paste *", "effect": "allow" },
+    { "action": "shell", "resource": "column *", "effect": "allow" },
+    { "action": "shell", "resource": "jq *", "effect": "allow" },
+    { "action": "shell", "resource": "zcat *", "effect": "allow" },
+    { "action": "shell", "resource": "bzcat *", "effect": "allow" },
+    { "action": "shell", "resource": "xzcat *", "effect": "allow" },
+    // lookups / env
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "whereis *", "effect": "allow" },
+    { "action": "shell", "resource": "printenv *", "effect": "allow" },
+    // logs / services (read subcommands only)
+    { "action": "shell", "resource": "journalctl *", "effect": "allow" },
+    { "action": "shell", "resource": "systemctl status *", "effect": "allow" },
+    { "action": "shell", "resource": "systemctl list-*", "effect": "allow" },
+    // containers / clusters (read subcommands only)
+    { "action": "shell", "resource": "docker ps *", "effect": "allow" },
+    { "action": "shell", "resource": "docker logs *", "effect": "allow" },
+    { "action": "shell", "resource": "docker images *", "effect": "allow" },
+    { "action": "shell", "resource": "docker inspect *", "effect": "allow" },
+    { "action": "shell", "resource": "docker stats *", "effect": "allow" },
+    { "action": "shell", "resource": "kubectl get *", "effect": "allow" },
+    { "action": "shell", "resource": "kubectl describe *", "effect": "allow" },
+    { "action": "shell", "resource": "kubectl logs *", "effect": "allow" },
+    // git (read-only subcommands)
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git describe *", "effect": "allow" },
+    { "action": "shell", "resource": "git blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git shortlog *", "effect": "allow" },
+    { "action": "shell", "resource": "git config --get *", "effect": "allow" }
   ],
   // External programs that would be cool to integrate as plugin
   //"@th0rgal/ralph-wiggum"
@@ -156,71 +228,65 @@
       "execution": 600000
     },
     "servers": {
+      // LOCAL
+      "blender": {
+        "type": "local",
+        "command": ["uvx", "mcp-for-blender"],
+        "environment": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_PORT": "9876",
+          "DISABLE_TELEMETRY": "true"
+        }
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "@playwright/mcp@latest",
+          "--config",
+          "/home/daru/.config/opencode/playwright-mcp.json"
+        ]
+      },
+      "neovim": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-neovim-server"],
+        "environment": {
+          "ALLOW_SHELL_COMMANDS": "true",
+          // nvim auto-listens on /tmp/nvim via init.lua (argc()==0)
+          "NVIM_SOCKET_PATH": "/tmp/nvim"
+        }
+      },
+      "ghidra": {
+        "type": "local",
+        "command": ["npx", "-y", "@ghidra-mcp/cli"],
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+          "JAVA_HOME": "/usr/lib/jvm/java-21-openjdk"
+        }
+      },
+      "kubernetes": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-server-kubernetes"]
+      },
+
+      // REMOTE
+      "mcphub-smart": {
+        "type": "remote",
+        "url": "https://mcp.hento.org/mcp/$smart",
+        "headers": {
+          // generate uuidv4, can be public, necessary for client isolated stuff
+          "X-MCPHub-State-Id": "bbe21199-55ea-45dc-9cbf-cf64caaee92a"
+        }
+      },
       //"comfy": {
       //	"url": "https://cloud.comfy.org/mcp"
       //},
-
-      // NOTE doesn't seem to work
-      //"mcphub-smart": {
+      // this could run as SaaS
+      //"mcphub-blender": {
       //  "type": "remote",
-      //  "url": "https://mcp.hento.org/mcp/$smart",
+      //  "url": "https://mcp.hento.org/mcp/blender",
+      //  "disabled": true
       //},
-      "mcphub-firecrawl": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/firecrawl"
-      },
-      "mcphub-searxng": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/searxng",
-        "disabled": true
-      },
-      "mcphub-libretranslate": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/libretranslate",
-        "disabled": true
-      },
-      "mcphub-context7": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/context7"
-      },
-      "mcphub-whois": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/whois-mcp",
-        "disabled": true
-      },
-      "mcphub-mem": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/basic-memory",
-        "disabled": true
-      },
-      "mcphub-diff": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/diff-mcp",
-        "disabled": true
-      },
-      "mcphub-kubernetes": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/kubernetes",
-        "disabled": true
-      },
-      "mcphub-neovim": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/nvim",
-        //"headers": {
-        //  "Authorization": "Bearer {env:SOME_API_TOKEN}"
-        //},
-        "disabled": true
-      },
-      "mcphub-blender": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/blender",
-        "disabled": true
-      },
-      "mcphub-playwright": {
-        "type": "remote",
-        "url": "https://mcp.hento.org/mcp/playwright",
-        "disabled": true
-      },
       //"github": {
       //  "type": "remote",
       //  "url": "https://api.githubcopilot.com/mcp/",
@@ -261,7 +327,16 @@
     // NOTE: permissions are merged with global ones
     "plan": {
       "permissions": [
-        { "action": "shell", "resource": "sed -i *", "effect": "deny" }
+        { "action": "shell", "resource": "sed -i *", "effect": "deny" },
+        { "action": "shell", "resource": "find * -delete *", "effect": "deny" },
+        { "action": "shell", "resource": "find * -exec *", "effect": "deny" },
+        { "action": "shell", "resource": "find * -ok *", "effect": "deny" },
+        { "action": "shell", "resource": "find * -fprint *", "effect": "deny" },
+        { "action": "shell", "resource": "find * -fls *", "effect": "deny" },
+        { "action": "shell", "resource": "sort -o *", "effect": "deny" },
+        { "action": "shell", "resource": "date -s *", "effect": "deny" },
+        { "action": "shell", "resource": "ip link set *", "effect": "deny" },
+        { "action": "shell", "resource": "ip addr add *", "effect": "deny" }
       ]
     }
     // NOTE: I should create specific subagents running on certain models
