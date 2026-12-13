@@ -46,6 +46,8 @@
     //
     // set next line in skill metadata this so skill wouldn't be loaded
     // disable-model-invocation: true
+    //
+    // maybe should be able to load skill subset based on problem
     { "action": "skill", "resource": "*", "effect": "deny" },
     { "action": "skill", "resource": "cave*", "effect": "deny" },
     { "action": "skill", "resource": "cloudflare*", "effect": "deny" },
@@ -274,6 +276,23 @@
         "type": "local",
         "command": ["npx", "-y", "mcp-server-kubernetes"]
       },
+      "gimp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "gimp-mcp-plugin"
+          //"install-plugin",
+          //"--gimp-dir",
+          //"/home/daru/.config/GIMP/3.2/"
+        ],
+        "environment": {
+          "GIMP_MCP_PORT": "9877"
+        }
+      },
+      //"libreoffice": {
+      //  "type": "local",
+      //  "command": ["uvx", "gimp-mcp-plugin"],
+      //},
 
       // REMOTE
       "mcphub-smart": {
