@@ -94,6 +94,12 @@ alias mov='mov-cli -s films'
 #alias mirror='xrandr --output HDMI-1 --auto; mons -m'
 alias mirror='mons -ma'
 #alias nnn='nnn -cdHa'
+strata_stop() {
+  curl -X POST http://server.lan:8686/v1/unload \
+    -H "Authorization: Bearer $HENTO_STRATA_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d "{}"
+}
 ollama_stop() {
   curl http://ollama.ai.lan/api/generate -d "{\"model\": \"$1\", \"keep_alive\": 0}"
 }

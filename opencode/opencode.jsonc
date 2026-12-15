@@ -289,6 +289,28 @@
           "GIMP_MCP_PORT": "9877"
         }
       },
+      "docling": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from=docling-mcp",
+          "docling-mcp-server",
+          "--transport",
+          "stdio"
+        ],
+        "environment": {
+          "DOCLING_MCP_OCR_ENGINE": "easyocr",
+          "DOCLING_MCP_SERVICE_URL": "https://docling.hento.org",
+          "DOCLING_MCP_CONVERSION_MODE": "remote",
+          "DOCLING_MCP_SERVICE_API_KEY": "{env:DOCLING_API_KEY}",
+          "DOCLING_MCP_SERVICE_TIMEOUT": "600.0",
+          "DOCLING_MCP_DO_PICTURE_DESCRIPTION": "true"
+        }
+      },
+      "atuin": {
+        "type": "local",
+        "command": ["atuin", "mcp"]
+      },
       //"libreoffice": {
       //  "type": "local",
       //  "command": ["uvx", "gimp-mcp-plugin"],
