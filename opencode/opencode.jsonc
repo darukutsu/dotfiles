@@ -182,7 +182,7 @@
     "oh-my-opencode-slim",
     //"@tarquinen/opencode-dcp", // trying automatic compression again
     "opencode-ntfy.sh",
-    "opencode-models-discovery@2.4.2",
+    "opencode-models-discovery@2.5.0",
     //"opencode-mem", // interesting idea but not sure if worth
     "opencode-pty/v2",
     //"@jfrog/opencode-jfrog-plugin", // causes duplication of .opencode
