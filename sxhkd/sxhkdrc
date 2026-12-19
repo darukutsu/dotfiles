@@ -210,8 +210,12 @@ super + ctrl + y
 # TODO: put floating window on top of monocle layout at node x
 # https://github.com/baskerville/bspwm/issues/584
 #
-#super + a
-# 	bspc node...
+
+# toggle window stickiness to all workspaces
+super + a
+        bspc query -N focused.sticky && \
+        (bspc node -g sticky=off; notify-send -e -u low -a "system-sxhkd" -t 3000 --hint int:transient:1 "sxhkd" "Focused sticky off") || \
+        (bspc node -g sticky=on; notify-send -e -u low -a "system-sxhkd" -t 3000 --hint int:transient:1 "sxhkd" "Focused sticky on")
 
 # set the window state {tiled,floating,fullscreen}
 super + {t,s,f,l}

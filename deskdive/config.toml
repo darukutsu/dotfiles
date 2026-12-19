@@ -1,0 +1,36 @@
+# DeskDive config — everything routes through hento.org (OpenAI-compatible).
+# Key is read from the HENTO_AI_API_KEY environment variable (no secrets on disk).
+#
+# run with: deskdive --config ~/.config/deskdive/config.toml run
+
+# Speech-to-text: REALTIME parakeet via ~/.config/deskdive/realtime_bridge.py.
+# The bridge owns the microphone, streams to server.lan:8787 (voice-stt-pipeline
+# = silero VAD + parakeet-cpp live RNNT, semantic end-of-utterance detection),
+# prints live deltas to the terminal, and feeds committed transcripts to deskdive
+# over stdin (raw command lines). Speech route stays "disabled" here so deskdive
+# never opens the mic itself. Run via: python3 ~/.config/deskdive/realtime_bridge.py
+[routing]
+speech = "disabled"   # bridge owns the mic (see realtime_bridge.py)
+brain = "fast"        # commands -> hento vision model
+motor = "direct"      # local coordinates, no model needed
+verify = "os"         # OS-level verification only
+
+# Native (bridge-free) voice route — verified working 2026-12-16:
+# parakeet-cpp-tdt-0.6b-v3 answers LocalAI's OpenAI-compatible
+# /v1/audio/transcriptions. To use it: set speech = "whisper" below and
+# uncomment this block. deskdive then owns the mic (system default = K66,
+# physical mute button works). Batch mode: records the utterance, then
+# transcribes once you stop — no live incremental transcript.
+# [profiles.whisper]
+# adapter = "openai-transcribe"
+# model = "parakeet-cpp-tdt-0.6b-v3"
+# endpoint = "http://server.lan:8787/v1"
+##endpoint = "https://ai.hento.org/v1"
+# api_key_env = "HENTO_AI_API_KEY"   # LocalAI rejects requests without auth (401)
+
+# Brain: vision-capable chat for typed + screen-aware commands
+[profiles.fast]
+adapter = "openai-compat"
+model = "qwen4-35b-a3b-ud-iq4_xs"
+endpoint = "https://ai.hento.org/v1"
+api_key_env = "HENTO_AI_API_KEY"

@@ -311,6 +311,10 @@
         "type": "local",
         "command": ["atuin", "mcp"]
       },
+      "deskdive": {
+        "type": "local",
+        "command": ["/home/daru/.local/bin/deskdive", "mcp"]
+      },
       //"libreoffice": {
       //  "type": "local",
       //  "command": ["uvx", "gimp-mcp-plugin"],
