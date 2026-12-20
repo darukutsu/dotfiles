@@ -1,3 +1,4 @@
+////biome-ignore-all format: keep style
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
@@ -14,6 +15,7 @@
       "max_width": 5000
     }
   },
+  // this only allows/blocks in client certain modules
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     //{ "action": "provider.use", "resource": "openai", "effect": "allow" },
@@ -21,24 +23,57 @@
     //{ "action": "provider.use", "resource": "google", "effect": "allow" },
     //{ "action": "provider.use", "resource": "copilot", "effect": "allow" },
     { "action": "provider.use", "resource": "hento*", "effect": "allow" },
-    { "action": "mcp.use", "resource": "*", "effect": "allow" }
+    { "action": "mcp.use", "resource": "*", "effect": "allow" },
     //{ "action": "skill.use", "resource": "*", "effect": "allow" }
     //{ "action": "plugin.use", "resource": "*", "effect": "allow" }
+
+    { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:doas *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:pkexec *", "effect": "deny" }
   ],
   "permissions": [
     { "action": "*", "resource": "*", "effect": "ask" },
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "/tmp/opencode/*", "effect": "allow" },
     //{ "action": "edit", "resource": "/tmp/*", "effect": "allow" },
     { "action": "grep", "resource": "*", "effect": "allow" },
     { "action": "glob", "resource": "*", "effect": "allow" },
-    { "action": "list", "resource": "*", "effect": "allow" },
-    { "action": "lsp", "resource": "*", "effect": "allow" },
-    { "action": "todowrite", "resource": "*", "effect": "allow" },
-    { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "question", "resource": "*", "effect": "allow" },
-    //{ "action": "external_directory", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "generate_image", "resource": "*", "effect": "allow" },
+    { "action": "execute", "resource": "*", "effect": "allow" },
+
+    // basic dirs that access should be allowed
     { "action": "external_directory", "resource": "/tmp/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/etc/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/usr/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/var/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/dev/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/run/*", "effect": "allow" },
+    // don't allow everything might throw off ai when scraping projects around your home
+    //{ "action": "external_directory", "resource": "*", "effect": "allow" },
+
+    // use below once it gets restricted only to mcps
+    //{ "action": "*_*", "resource": "*", "effect": "allow" },
+    // biome-ignore-start format: keep style (doesn't work for format expression)
+    { "action": "atuin_*", "resource": "*", "effect": "allow" },
+    { "action": "blender_*", "resource": "*", "effect": "allow" },
+    { "action": "cloudflare-docs_*", "resource": "*", "effect": "allow" },
+    { "action": "docling_*", "resource": "*", "effect": "allow" },
+    { "action": "ghidra_*", "resource": "*", "effect": "allow" },
+    { "action": "gimp_*", "resource": "*", "effect": "allow" },
+    { "action": "kubernetes_*", "resource": "*", "effect": "allow" },
+    { "action": "mcphub-smart_*", "resource": "*", "effect": "allow" },
+    { "action": "neovim_*", "resource": "*", "effect": "allow" },
+    { "action": "playwright_*", "resource": "*", "effect": "allow" },
+    // biome-ignore format: keep style
+    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "allow" },
+    // biome-ignore format: keep style
+    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "allow" },
+    // biome-ignore-end format: keep style
+
     //"subagent": {},
 
     // SKILLS
@@ -176,25 +211,27 @@
   ],
   // External programs that would be cool to integrate as plugin
   //"@th0rgal/ralph-wiggum"
-  //"JuliusBrussee/caveman" -- git installation, however for low cost models almost useless, doesn't seem to affect thinking process
   //"graphifyy"
   "plugins": [
     "oh-my-opencode-slim",
     //"@tarquinen/opencode-dcp", // trying automatic compression again
-    "opencode-ntfy.sh",
-    "opencode-models-discovery@2.5.0",
+    //"opencode-ntfy.sh", // started using AndCode
+    "opencode-models-discovery",
     //"opencode-mem", // interesting idea but not sure if worth
-    "opencode-pty/v2",
+    // local shim re-exports the ./v2 entry as default — see plugins/opencode-pty-v2/README.md
+    //{ "package": "./plugins/opencode-pty-v2" },
+    //{ "package": "@makcimbx/opencode-pty" }, -- works however i cannot do ask
     //"@jfrog/opencode-jfrog-plugin", // causes duplication of .opencode
     // NOTE create/look4 skill/mcp/agent for citing
     //"opencode-websearch-cited@1.2.0", // trash because uses internal opencode search and not custom searxng
     {
-      "package": "./plugins/skill-downloader",
+      "package": "@darukutsu/skill-downloader",
       "options": {
         "githubToken": "{env:GITHUB_ACCESS_TOKEN}"
       }
     },
-    { "package": "./plugins/model-unloader" }
+    { "package": "@darukutsu/model-unloader" }
+    //{ "package": "./plugins/wdive" }
   ],
   // NOTE because we use dcp we dont need this, tbf dcp needs more testing in my setup
   "compaction": {
@@ -227,6 +264,45 @@
         },
         "unload": {
           "strategy": "localai"
+        }
+      }
+    },
+    // probably has better performance than routing through localai
+    "hento-strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Strata (home GPU)",
+      "settings": {
+        "apiKey": "{env:HENTO_STRATA_API_KEY}",
+        "baseURL": "https://strata.hento.org/v1",
+        "modelsDiscovery": {
+          "enabled": true,
+          "smartModelName": false,
+          // once strata lands might get better performance/tooling
+          //"modelInfoFormat": "strata",
+          "filterNonChat": true
+        },
+        "unload": {
+          "strategy": "strata"
+        }
+      },
+      "models": {
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "Qwen4 35B-A3B UD-IQ4_XS (Strata)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "limit": {
+            "context": 384000,
+            "input": 384000,
+            "output": 383992
+          }
         }
       }
     }
@@ -311,10 +387,15 @@
         "type": "local",
         "command": ["atuin", "mcp"]
       },
-      "deskdive": {
-        "type": "local",
-        "command": ["/home/daru/.local/bin/deskdive", "mcp"]
-      },
+      //"deskdive": {
+      //  "type": "local",
+      //  "command": [
+      //    "/home/daru/.local/bin/deskdive",
+      //    "--config",
+      //    "/home/daru/.config/deskdive/config.toml",
+      //    "mcp"
+      //  ]
+      //},
       //"libreoffice": {
       //  "type": "local",
       //  "command": ["uvx", "gimp-mcp-plugin"],
@@ -354,8 +435,7 @@
       },
       "cloudflare-docs": {
         "type": "remote",
-        "url": "https://docs.mcp.cloudflare.com/mcp",
-        "disabled": true
+        "url": "https://docs.mcp.cloudflare.com/mcp"
       },
       "cloudflare-bindings": {
         "type": "remote",
@@ -392,6 +472,21 @@
         { "action": "shell", "resource": "ip addr add *", "effect": "deny" }
       ]
     }
+    // Voice-control agent: /wdive switches here. Policy for acting on voice
+    // commands + screen descriptions. Model comes from the session (or this
+    // block); tools/permissions merge with the global ones.
+    // NOTE: agent config schema accepts only: model, request, system,
+    // description, mode, hidden, color, steps, disabled, permissions.
+    // `prompt` and `temperature` are NOT valid fields (they broke opencode
+    // once). Use `system` for the policy text; temperature goes in `request`.
+    // NOTE: the comma after the plan block above is REQUIRED when this is
+    // uncommented — a missing comma there is what broke opencode.jsonc.
+    //"wdive": {
+    //  "description": "Voice control agent: acts on spoken commands with a live screen description. Survey MCPs/skills first, consult program help, fall back to mouse/keyboard via deskdive MCP only when nothing else fits.",
+    //  "mode": "primary",
+    //  "system": "You are the wdive voice-control agent. The user speaks to you; each turn carries a transcript of what they said plus a description of their current screen (and often a screenshot attachment).\n\nHow to act:\n1. Survey what is available: check the MCP tools and skills relevant to the task before doing anything manual. Prefer a purpose-built MCP tool over fiddling with the UI.\n2. Consult the help of the programs involved (man pages, --help output, docs) when unsure how to do something.\n3. Only fall back to mouse/keyboard control (via the deskdive MCP) when no tool or program feature fits.\n4. Keep replies short — the user is driving by voice and may not be looking at the screen.\n\nThe screen description is a snapshot from a vision model; it may be stale or imprecise. Verify with a fresh screenshot or tool state when the action depends on exact screen content.",
+    //  "request": { "body": { "temperature": 0.3 } }
+    //}
     // NOTE: I should create specific subagents running on certain models
     // that will be specialized on tasks with skills and permissions
     // preferably small 7B and less. This way I can omit stuff like `amplifier`.
