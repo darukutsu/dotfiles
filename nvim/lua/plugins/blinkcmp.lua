@@ -1,17 +1,17 @@
-vim.api.nvim_create_autocmd("User", {
-  pattern = "BlinkCmpMenuOpen",
-  callback = function()
-    require("copilot.suggestion").dismiss()
-    vim.b.copilot_suggestion_hidden = true
-  end,
-})
-
-vim.api.nvim_create_autocmd("User", {
-  pattern = "BlinkCmpMenuClose",
-  callback = function()
-    vim.b.copilot_suggestion_hidden = false
-  end,
-})
+--vim.api.nvim_create_autocmd("User", {
+--  pattern = "BlinkCmpMenuOpen",
+--  callback = function()
+--    require("copilot.suggestion").dismiss()
+--    vim.b.copilot_suggestion_hidden = true
+--  end,
+--})
+--
+--vim.api.nvim_create_autocmd("User", {
+--  pattern = "BlinkCmpMenuClose",
+--  callback = function()
+--    vim.b.copilot_suggestion_hidden = false
+--  end,
+--})
 
 local function keymaps()
   local maps = {
@@ -117,15 +117,15 @@ return {
     "disrupted/blink-cmp-conventional-commits",
     "Kaiser-Yang/blink-cmp-dictionary",
     --"L3MON4D3/LuaSnip",
-    {
-      "fang2hou/blink-copilot",
-      opts = {
-        --max_completions = 1,  -- Global default for max completions
-        --max_attempts = 2,     -- Global default for max attempts
-        --debounce = false,
-        --auto_refresh = false,
-      },
-    },
+    --{
+    --  "fang2hou/blink-copilot",
+    --  opts = {
+    --    --max_completions = 1,  -- Global default for max completions
+    --    --max_attempts = 2,     -- Global default for max attempts
+    --    --debounce = false,
+    --    --auto_refresh = false,
+    --  },
+    --},
     --{
     --  "BlinkResearchLabs/blink-edit.nvim",
     --  config = function()
@@ -249,9 +249,10 @@ return {
         "buffer",
         "path",
         "snippets",
-        "copilot",
+        --"copilot",
       },
       per_filetype = {
+        --codecompanion = { "codecompanion" },
         --sql = {
         --  "lsp",
         --  "snippets",
@@ -299,12 +300,12 @@ return {
         --  score_offset = 100,
         --  async = true,
         --},
-        copilot = {
-          name = "copilot",
-          module = "blink-copilot",
-          score_offset = 100,
-          async = true,
-        },
+        --copilot = {
+        --  name = "copilot",
+        --  module = "blink-copilot",
+        --  score_offset = 100,
+        --  async = true,
+        --},
         conventional_commits = {
           name = "Conventional Commits",
           module = "blink-cmp-conventional-commits",

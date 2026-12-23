@@ -176,8 +176,10 @@ return {
             return result
           end
           local function ai()
-            local status = require("sidekick.status").cli()
-            return "%#StdoutMsg#" .. "" .. #status
+            --return require("opencode").statusline()
+            --
+            --local status = require("sidekick.status").cli()
+            --return "%#StdoutMsg#" .. "" .. #status
           end
 
           --

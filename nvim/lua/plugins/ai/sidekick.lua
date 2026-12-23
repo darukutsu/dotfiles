@@ -3,7 +3,7 @@ return {
     "folke/sidekick.nvim",
     cmd = "Sidekick",
     opts = {
-      nes = { enabled = true },
+      nes = { enabled = false },
       cli = {
         mux = {
           backend = "zellij",
@@ -15,12 +15,6 @@ return {
               --OPENCODE_THEME = "system",
             },
           },
-          --my_tool = {
-          --  cmd = { "my-ai-cli", "--flag" },
-          --  keys = {
-          --    submit = { "<c-s>", function(t) t:send("\n") end, },
-          --  },
-          --},
         },
         prompts = {
           simplify = "Simplify {this}",
@@ -28,9 +22,15 @@ return {
           gitaudit = "Review this project for security vulnerabilities",
           gitsec = "Check this project if malicious in any way",
           short = "Make {this} shorter if possible",
+          refactor = "Refactor {this}",
           --custom = function(ctx)
           --  return "Current file: " .. ctx.buf .. " at line " .. ctx.row
           --end,
+        },
+        copilot = {
+          status = {
+            enabled = false,
+          },
         },
       },
     },
@@ -39,14 +39,14 @@ return {
       -- <c-z> leave ai to nvim buffer
       -- <c-q> normal mode cli
       -- <q> close ai, must be in normal mode
-      {
-        "<C-tab>",
-        function()
-          return require("sidekick").nes_jump_or_apply()
-        end,
-        expr = true,
-        desc = "Goto/Apply Next Edit Suggestion",
-      },
+      --{
+      --  "<C-tab>",
+      --  function()
+      --    return require("sidekick").nes_jump_or_apply()
+      --  end,
+      --  expr = true,
+      --  desc = "Goto/Apply Next Edit Suggestion",
+      --},
       {
         "<leader>aa",
         function()
@@ -71,38 +71,38 @@ return {
         mode = { "n", "x" },
         desc = "Sidekick Select Prompt",
       },
-      {
-        "<leader>an",
-        function()
-          require("sidekick.nes").toggle()
-        end,
-        mode = { "n", "x" },
-        desc = "Sidekick NES Toggle",
-      },
-      {
-        "<leader>a?",
-        function()
-          require("sidekick.nes").have()
-        end,
-        mode = { "n", "x" },
-        desc = "Sidekick NES Check",
-      },
-      {
-        "<leader>a!",
-        function()
-          require("sidekick.nes").clear()
-        end,
-        mode = { "n", "x" },
-        desc = "Sidekick NES Stop/Clear",
-      },
-      {
-        "<leader>au",
-        function()
-          require("sidekick.nes").update()
-        end,
-        mode = { "n", "x" },
-        desc = "Sidekick NES Update",
-      },
+      --{
+      --  "<leader>an",
+      --  function()
+      --    require("sidekick.nes").toggle()
+      --  end,
+      --  mode = { "n", "x" },
+      --  desc = "Sidekick NES Toggle",
+      --},
+      --{
+      --  "<leader>a?",
+      --  function()
+      --    require("sidekick.nes").have()
+      --  end,
+      --  mode = { "n", "x" },
+      --  desc = "Sidekick NES Check",
+      --},
+      --{
+      --  "<leader>a!",
+      --  function()
+      --    require("sidekick.nes").clear()
+      --  end,
+      --  mode = { "n", "x" },
+      --  desc = "Sidekick NES Stop/Clear",
+      --},
+      --{
+      --  "<leader>au",
+      --  function()
+      --    require("sidekick.nes").update()
+      --  end,
+      --  mode = { "n", "x" },
+      --  desc = "Sidekick NES Update",
+      --},
       {
         "<leader>at",
         function()
@@ -163,13 +163,13 @@ return {
         end,
         desc = "Sidekick Toggle Copilot",
       },
-      {
-        "<leader>aA",
-        function()
-          require("sidekick.cli").toggle({ name = "claude", focus = true })
-        end,
-        desc = "Sidekick Toggle Claude",
-      },
+      --{
+      --  "<leader>aA",
+      --  function()
+      --    require("sidekick.cli").toggle({ name = "claude", focus = true })
+      --  end,
+      --  desc = "Sidekick Toggle Claude",
+      --},
     },
   },
 }
