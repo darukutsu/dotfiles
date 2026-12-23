@@ -109,6 +109,20 @@ end, { desc = "format buffer" })
 -- Split lines under the cursor
 map({ "n" }, "K", "i<CR><Esc>g;", { desc = "reversed 'J'" })
 
+-- Multicursor
+map({ "n" }, "<C-q>", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear all multicursors" })
+map({ "n" }, "]k", function()
+  vim.cmd.normal({ "]C", bang = true })
+end, { desc = "Next multicursor" })
+map({ "n" }, "[k", function()
+  vim.cmd.normal({ "[C", bang = true })
+end, { desc = "Prev multicursor" })
+--map({ "n" }, "<down>", "jQ", { desc = "multicursor down" })
+--map({ "n" }, "<up>", "kQ", { desc = "multicursor down" })
+
 -- NOTE: use mini.move instead
 -- Move highlighted text
 --map({ "v" }, "<M-j>", ":m '>+1<cr>gv=gv", {})

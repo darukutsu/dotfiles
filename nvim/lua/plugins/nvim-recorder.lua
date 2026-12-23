@@ -3,8 +3,8 @@ return {
   --event = "UIEnter",
   --lazy = false,
   keys = {
-    { "q", desc = " Start Recording Macro" },
-    { "Q", desc = " Play Recording Macro" },
+    { "qq", desc = " Start Recording Macro" },
+    { "@@", desc = " Play Recording Macro" },
   },
   opts = {
     slots = { "a", "b", "c", "d", "e", "f" },
@@ -13,16 +13,16 @@ return {
     logLevel = vim.log.levels.OFF,
     lessNotifications = true,
     clear = true,
-    --mapping = {
-    --startStopRecording = "q",
-    --playMacro = "Q",
-    --switchSlot = "<C-q>",
-    --editMacro = "cq",
-    --deleteAllMacros = "dq",
-    --yankMacro = "yq",
-    ---- ⚠️ this should be a string you don't use in insert mode during a macro
-    --addBreakPoint = "##",
-    --},
+    mapping = {
+      startStopRecording = "qq",
+      playMacro = "@@",
+      switchSlot = "q.", -- remap due to ctlr+q
+      --editMacro = "cq",
+      --deleteAllMacros = "dq",
+      --yankMacro = "yq",
+      ---- ⚠️ this should be a string you don't use in insert mode during a macro
+      --addBreakPoint = "##",
+    },
   },
   config = function(_, opts)
     --vim.keymap.set("n", "q", "<Nop>")

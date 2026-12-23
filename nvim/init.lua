@@ -1,5 +1,13 @@
 require("vim._core.ui2").enable()
 
+-- Auto-listen on a stable socket for mcp-neovim-server (expects /tmp/nvim).
+-- Only when nvim is opened without a file argument. First session wins;
+-- later ones get "address already in use" (swallowed by pcall) and run normally.
+-- NOTE: :listen was removed in nvim 0.13 — serverstart() is the replacement.
+if vim.fn.argc() == 0 then
+  pcall(vim.fn.serverstart, "/tmp/nvim")
+end
+
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
@@ -107,6 +115,18 @@ require("custom/math")
 --require('custom/fcitx')
 require("custom/suppress-errors")
 require("custom/increment-row")
+require("custom/rotate-buff")
+
+--local function load_dir(dir, prefix)
+--  for name, type in vim.fs.dir(dir) do
+--    if type == 'directory' then
+--      load_dir(dir .. '/' .. name, prefix .. '.' .. name)
+--    elseif name:match('%.lua$') then
+--      require(prefix .. '.' .. name:gsub('%.lua$', ''))
+--    end
+--  end
+--end
+--load_dir(vim.fn.stdpath('config') .. '/lua/custom', 'custom')
 
 -- ZLS disable quickfix
 vim.g.zig_fmt_parse_errors = 0

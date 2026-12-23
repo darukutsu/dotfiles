@@ -188,13 +188,13 @@ return {
           end,
           mode = { "o", "x" },
         },
-        {
-          "Q",
-          function()
-            require("various-textobjs").toNextQuotationMark()
-          end,
-          mode = { "o", "x" },
-        },
+        --{
+        --  "Q",
+        --  function()
+        --    require("various-textobjs").toNextQuotationMark()
+        --  end,
+        --  mode = { "o", "x" },
+        --},
         {
           "gG",
           function()

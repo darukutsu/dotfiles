@@ -37,6 +37,7 @@ easi
 hw
 py
 testcase
+rpc
 MIB
 AG
 TCM
@@ -48,3 +49,12 @@ CDSI
 EASI
 HW
 TODO
+PKGBUILD
+AUR
+RPC
+sysupgrade
+errcheck
+nolint
+alpm
+url
+pkgbase
