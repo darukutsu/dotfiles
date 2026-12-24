@@ -77,6 +77,7 @@ S:$HOME/Public/public.lan;
 D:$HOME/Public/docker.lan;
 t:$HOME/Public/GitTuke/5ZS;
 v:$HOME/Videos/;
+y:$HOME/.cache/yay/;
 z:$HOME/.config/zmk/config/;
 "
 
