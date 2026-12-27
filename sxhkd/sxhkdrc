@@ -219,7 +219,7 @@ super + a
 
 # set the window state {tiled,floating,fullscreen}
 super + {t,s,f,l}
-	bspc node -t {tiled -g sticky=off,floating,fullscreen,pseudo_tiled}
+	bspc node -t {tiled -l normal -g sticky=off,floating -l above,fullscreen,pseudo_tiled}
 
 # toggle between monocle and tiled
 super + semicolon
