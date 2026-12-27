@@ -303,6 +303,24 @@
             "input": 384000,
             "output": 383992
           }
+        },
+        "glimmer-ud-q4_k_xl": {
+          "name": "Muse-Glimmer 1.5 30b ud-q4_k_xl (Strata)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "limit": {
+            "context": 512000,
+            "input": 512000,
+            "output": 512000
+          }
         }
       }
     }
@@ -387,6 +405,27 @@
         "type": "local",
         "command": ["atuin", "mcp"]
       },
+      "arxiv": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "arxiv-mcp-server[pro]",
+          "arxiv-mcp-server"
+        ]
+      },
+      //"paper-search-mcp": {
+      //  "type": "local",
+      //  "command": ["uv", "tool", "run", "paper-search-mcp"],
+      //  "environment": {
+      //    "PAPER_SEARCH_MCP_UNPAYWALL_EMAIL": "your@email.com",
+      //    "PAPER_SEARCH_MCP_CORE_API_KEY": "",
+      //    "PAPER_SEARCH_MCP_SEMANTIC_SCHOLAR_API_KEY": "",
+      //    "PAPER_SEARCH_MCP_ZENODO_ACCESS_TOKEN": "",
+      //    "PAPER_SEARCH_MCP_GOOGLE_SCHOLAR_PROXY_URL": "",
+      //    "PAPER_SEARCH_MCP_IEEE_API_KEY": ""
+      //  }
+      //},
       //"deskdive": {
       //  "type": "local",
       //  "command": [
