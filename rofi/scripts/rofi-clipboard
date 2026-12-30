@@ -16,8 +16,9 @@
 #
 #cb hs $clip_text_id
 
-if [ $XDG_SESSION_TYPE = x11 ]; then
-  rofi-gpaste
-else
-  rofi -modi clipboard:cliphist-rofi-img -show clipboard -show-icons
-fi
+rofi-saklasak
+#if [ $XDG_SESSION_TYPE = x11 ]; then
+#  rofi-gpaste
+#else
+#  rofi -modi clipboard:cliphist-rofi-img -show clipboard -show-icons
+#fi

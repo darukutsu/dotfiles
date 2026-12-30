@@ -108,8 +108,8 @@ sxhkd &
 #################################
 #          X11 DAEMONS          #
 #################################
-killall "gpaste-daemon"
-gpaste-client start &
+#killall "gpaste-daemon"
+#gpaste-client start &
 
 #################################
 #         X11 GUI SETUP         #
