@@ -1,0 +1,9 @@
+default = "personal"
+pinentry = "/usr/bin/pinentry-qt"
+
+[profiles.personal]
+server_url = "https://bitwarden.hento.org"
+email = "darupeter@pm.me"
+
+[bwss]
+profile = "personal"

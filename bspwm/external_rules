@@ -29,7 +29,7 @@ else
   follow="follow=on"
 fi
 
-if [[ "$class" =~ gcr-prompter ]] || [[ "$class" =~ pinentry-gtk ]]; then
+if [[ "$class" =~ gcr-prompter ]] || [[ "$class" =~ pinentry.* ]]; then
   xprop -id "$wid" \
     -f _NET_WM_WINDOW_TYPE 32a \
     -set _NET_WM_WINDOW_TYPE _NET_WM_WINDOW_TYPE_DIALOG
