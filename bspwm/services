@@ -5,7 +5,16 @@
 
 ## REPLACED BY SYSTEMD SERVICES
 #fcitx5 -rd --keep
+# Still needed: systemd generates app-*.service units from the desktop
+# entries but nothing activates xdg-desktop-autostart.target here, so
+# they never run on their own. (protonmail-bridge & stays commented:
+# xdg-autostart launches it via the --no-window desktop entry.)
 xdg-autostart &
+# Unlock bwss (Vaultwarden keyring) at login so Proton Bridge's
+# --no-window autostart can read its credentials. The daemon's
+# pinentry prompt has a hardcoded 120s limit; idle auto-lock is
+# disabled in ~/.config/dybw/config.toml (lock_timeout_minutes = 0).
+bwss unlock &
 #/usr/bin/env bash -l -c '/usr/bin/fcitx5 -dr --keep'
 #killall "gromit-mpx"
 #gromit-mpx &

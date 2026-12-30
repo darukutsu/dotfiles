@@ -1,7 +1,10 @@
 #!/bin/sh
 #set -x
 
-systemctl --user start bspwm.target
+(
+  sleep 3
+  systemctl --user start wm.target
+) &
 
 export CM_LAUNCHER=rofi-script
 export OPACITY_VALUE=1.0

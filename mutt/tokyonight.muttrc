@@ -1,0 +1,263 @@
+# vim: filetype=neomuttrc
+# Tokyo Night Storm for NeoMutt — matches Kitty (current-theme.conf) and
+# tokyonight.nvim (style = "storm").
+#
+# Sourced from ~/.config/mutt/muttrc AFTER mutt-wizard and the account files,
+# so every `color`/`bind` here overrides the wizard defaults (which use named
+# ANSI colors that Kitty maps unpredictably). Account macros (e.g. `o` sync)
+# are left untouched.
+#
+# Colors below use xterm-256 codes (colorNNN), not hex: Kitty's
+# xterm-kitty terminfo advertises only 256 colors, so NeoMutt rejects
+# #RRGGBB colors there (verified) and `set color_directcolor` does not
+# override terminfo detection. 256-color codes work in Kitty and anywhere
+# else with a 256-color TERM.
+
+# ---------------------------------------------------------------------------
+# Layout / formats
+# ---------------------------------------------------------------------------
+set date_format = "%Y-%m-%d %H:%M"
+set sort = 'reverse-date'
+set editor = "nvim"
+set beep = no
+set mail_check_stats
+
+# Index: %4C number, %Z flags, relative date, %-18 sender, subject, size.
+# Date adapts to age: today HH:MM, this month "Mon d", this year "Mon d",
+# older "yy.mm" — all padded to the same width so columns stay aligned.
+set index_format = "%4C %Z %?X?A& ?%@date@ %-18.18F %s (%-4.4c)"
+index-format-hook date "~d<1d" "%[%H:%M ]"
+index-format-hook date "~d<1m" "%[%a %d]"
+index-format-hook date "~d<1y" "%[%b %d]"
+index-format-hook date "~A"    "%[%y.%m ]"
+
+# Pager header and status bar: drop the wizard's "-NeoMutt: ...---" chrome.
+set pager_format = " %Z %C/%m · %-20.20n · %s%* (%P)"
+set status_format = " %r %D [%<M?%M/>%m%<n? · new:%n>%<o? · old:%o>%<d? · del:%d>%<F? · flagged:%F>%<t? · tagged:%t>%<p? · posted:%p>%<b? · inc:%b>] ─ %s/%S ─ %P"
+
+# Sidebar: descriptive name, [flagged], right-aligned unread/total counts.
+set sidebar_visible = yes
+set sidebar_width = 24
+set sidebar_short_path = yes
+set sidebar_next_new_wrap = yes
+set sidebar_divider_char = "│"
+set sidebar_format = " %D%<F? [%F]>%* %<Z?%Z new>%<N?%N unread>%<S? / %S>"
+
+# ---------------------------------------------------------------------------
+# Colors — Tokyo Night Storm (values taken from Kitty's current-theme.conf)
+#   bg is `default` (transparent — Kitty's background shows through);
+#   bg_dark color235 is used only for the indicator arrow.
+#   fg color153  fg_dark color146  gutter color239  comment color60
+#   red color210  green color149  yellow color179  blue color111
+#   magenta color141  cyan color117  teal color80  orange color215
+# ---------------------------------------------------------------------------
+
+# Clear the wizard's pattern-color lists first; color lists are cumulative
+# and applied in definition order, so leftovers would still show through.
+uncolor index *
+uncolor index_author *
+uncolor index_subject *
+uncolor index_number *
+uncolor index_date *
+uncolor index_flags *
+uncolor index_size *
+uncolor index_collapsed *
+uncolor index_label *
+uncolor index_tag *
+uncolor index_tags *
+uncolor header *
+uncolor body *
+uncolor status *
+
+# Simple colors
+color normal color153 default
+color indicator         color111 color235
+color status color153 default
+color status color149 default 'new:[0-9]+'
+color status color210 default 'del:[0-9]+|flagged:[0-9]+'
+color error color210 default
+color message color117 default
+color warning color179 default
+color prompt color111 default
+color tilde color239 default
+color attachment color141 default
+color markers color210 default
+color search            color236 color179
+color signature italic color60 default
+color hdrdefault color153 default
+color tree color60 default
+color options color111 default
+color progress color111 default
+color compose_header bold color111 default
+color compose_security_encrypt color149 default
+color compose_security_sign color179 default
+color compose_security_both color80 default
+color compose_security_none color60 default
+color bold bold color153 default
+color underline underline color111 default
+
+# Headers (pager): specific rules first, catch-all last.
+color header color111 default "^From"
+color header color117 default "^Subject"
+color header color141 default "^(To|CC|BCC)"
+color header color146 default ".*"
+
+# Body: plain text first, then URLs / addresses / code / GPG notices.
+color body color153 default ".*"
+color body color111 default "(https?|ftp)://[^ ]+"
+color body color80 default "[-.+_a-zA-Z0-9]+@[-.a-zA-Z0-9]+"
+color body color149 default "\`[^\`]*\`"
+color body color210 default "(BAD signature|gpg: BAD.*)"
+color body color149 default "(Good signature)"
+color body color179 default "^gpg: "
+
+# Quoted text deepens in hue instead of the wizard's rainbow.
+color quoted color60 default
+color quoted1 color111 default
+color quoted2 color149 default
+color quoted3 color179 default
+color quoted4 color210 default
+color quoted5 color141 default
+
+# Index: base columns, then state overlays (later rules win).
+color index color153 default '.*'
+color index_number color239 default
+color index_date color117 default
+color index_author color146 default '.*'
+color index_subject color153 default '.*'
+color index_size color60 default
+color index_flags color111 default
+color index_collapsed color141 default
+color index_label color149 default
+color index_tag      color236 color141
+color index_tags color141 default
+# unread: slightly dimmed
+color index color146 default "~U"
+color index_author color146 default "~U"
+color index_subject color146 default "~U"
+# new: bold blue (transparent background, like everything else)
+color index bold color111 default "~N"
+color index_author bold color111 default "~N"
+color index_subject bold color153 default "~N"
+color index_date bold color117 default "~N"
+# flagged: pink flags/author
+color index_flags color210 default "~F"
+color index_author color210 default "~F"
+# deleted: muted + italic subject
+color index color60 default "~D"
+color index_author color60 default "~D"
+color index_subject italic color60 default "~D"
+# tagged: magenta pill (wins over new/unread, as defined last)
+color index color236 color141 "~T"
+color index_author color236 color141 "~T"
+color index_subject color236 color141 "~T"
+color index_date color236 color141 "~T"
+color index_number color236 color141 "~T"
+
+# Sidebar
+color sidebar_background color146 default
+color sidebar_indicator  bold color236 color111
+color sidebar_highlight bold color111 default
+color sidebar_spool_file color179 default
+color sidebar_unread color146 default
+color sidebar_new bold color149 default
+color sidebar_ordinary color146 default
+color sidebar_flagged color210 default
+color sidebar_divider color239 default
+
+mono bold bold
+mono underline underline
+mono error bold
+
+# ---------------------------------------------------------------------------
+# Binds — Neovim-flavoured
+#
+# Neovim habits kept: gg/G top/bottom, j/k move, C-d/C-u half-page,
+# C-e/C-y one line, C-f/C-b page, ]/[ jump next/prev, d/u delete+restore,
+# Space = tag (Neovim's leader slot), ? help, q/Q quit. There is no leader
+# in NeoMutt, so prefixes do the work instead: g = folder/account, M/C =
+# move/copy (wizard macros, kept), C-j/C-k/C-n/C-p = sidebar (the left
+# pane), B = toggle sidebar. Compose opens $EDITOR (nvim), so editor keys
+# are Vim's own.
+# ---------------------------------------------------------------------------
+
+# --- Entry-based menus (index, browser, attach, query): j/k, gg/G, q/Q ---
+# Prefix-noop first (as the wizard does for index,pager), then gg.
+bind attach,query g noop
+bind index,browser,attach,query gg first-entry
+bind index,browser,attach,query G last-entry
+bind index,browser,attach,query j next-entry
+bind index,browser,attach,query k previous-entry
+bind browser,attach,query Q exit
+bind index Q quit
+
+# --- Pager: j/k one line, gg/G top/bottom, q/Q quit ---
+bind pager j next-line
+bind pager k previous-line
+bind pager gg top
+bind pager G bottom
+bind pager Q quit
+
+# --- Scrolling (all menus): C-d/C-u half-page, C-e/C-y one line,
+#     C-f/C-b page, C-l redraw — mirrors Neovim's scroll keys ---
+bind browser C noop
+bind index,pager,browser C-d half-down
+bind index,pager,browser C-u half-up
+bind index,pager C-f next-page
+bind index,pager C-b previous-page
+bind index,pager C-l redraw-screen
+bind pager C-e next-line
+bind pager C-y previous-line
+bind index,browser,attach,query C-e next-entry
+bind index,browser,attach,query C-y previous-entry
+
+# --- ] / [ : jump next/previous (Neovim ]/[ next/prev) ---
+# ]n/[n etc. are macros, not binds: NeoMutt warns on a bind pair where one
+# key is a prefix of another, but macros (as the wizard's gi/gd are) don't.
+bind index ] next-unread
+bind index [ previous-unread
+bind pager ] next-unread
+bind pager [ previous-unread
+
+# --- Index: d/u restored (wizard stole them for half-page scroll) ---
+bind index d delete-message
+bind index u undelete-message
+bind index D delete-pattern
+bind index U undelete-pattern
+bind index h display-toggle-weed
+bind index l display-message
+bind index gr search
+bind index gR search-reverse
+bind index,query <space> tag-entry
+macro index,pager A "<limit>all<enter>"
+
+# --- Pager extras ---
+bind pager h exit
+bind pager l view-attachments
+bind pager n search-next
+bind pager N search-opposite
+bind index,pager gh help
+bind index,pager H view-raw-message
+
+# --- Browser / attach ---
+# (browser h = parent folder is already a wizard macro; do not rebind it)
+bind browser l select-entry
+bind attach l view-mailcap
+bind attach h exit
+
+# --- Sidebar (left pane): C-j/C-k move, C-n/C-p next/prev with new mail,
+#     C-o open, B toggle — wizard binds restated so they survive re-sourcing ---
+bind index,pager C-k sidebar-prev
+bind index,pager C-j sidebar-next
+bind index,pager C-o sidebar-open
+bind index,pager C-p sidebar-prev-new
+bind index,pager C-n sidebar-next-new
+bind index,pager B sidebar-toggle-visible
+bind index,pager <F4> sidebar-page-down
+bind index,pager <F5> sidebar-prev-new
+bind index,pager <F6> sidebar-next-new
+bind index,pager <F1> help
+
+# --- Account switching ---
+# No account macros here: g1/g2/g3 (and i1/i2/i3 aliases) reference personal
+# account files/addresses, so they live in muttrc instead of this theme file.
