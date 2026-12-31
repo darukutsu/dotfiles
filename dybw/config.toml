@@ -1,5 +1,6 @@
 default = "personal"
 pinentry = "/usr/bin/pinentry-qt"
+lock_timeout_minutes = 0
 
 [profiles.personal]
 server_url = "https://bitwarden.hento.org"
