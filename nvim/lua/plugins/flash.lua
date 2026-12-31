@@ -77,6 +77,24 @@ return {
       motion = false,
     },
   },
-  -- can't have together with opts
-  --config = function() end,
+  config = function(_, opts)
+    require("flash").setup(opts)
+
+    -- Operator-pending flash jumps leave a stale Visual screen after the
+    -- label is picked. Feed a noremap <C-L> to redraw (noremap so it
+    -- doesn't trigger smart-splits' <C-l> window move).
+    local function redraw()
+      vim.schedule(function()
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-L>", true, true, true), "nx", false)
+      end)
+    end
+    vim.api.nvim_create_autocmd("ModeChanged", {
+      pattern = "v:n",
+      callback = redraw,
+    })
+    -- `cf...` lands in Insert; redraw when leaving it (e.g. on <Esc>).
+    vim.api.nvim_create_autocmd("InsertLeave", {
+      callback = redraw,
+    })
+  end,
 }
