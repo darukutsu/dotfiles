@@ -68,6 +68,15 @@ return {
       markdown = { "mdsf", "rumdl" },
       go = { "golangci-lint" },
       cmake = { "gersemi" },
+      tex = { "tex-fmt" },
+      bib = { "tex-fmt" },
+      asm = { "asmfmt" },
+      clang = { "clang-format" },
+      toml = { "tombi" },
+      pyproject = { "pyproject-fmt" },
+      python = { "ruff" },
+      ipynb = { "jupytext" },
+      sql = { "sqruff" },
     },
     formatters = {
       shfmt = {
