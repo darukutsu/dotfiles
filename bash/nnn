@@ -18,7 +18,7 @@ export NNN_FIFO=/tmp/nnn.fifo
 export NNN_OPENER="/home/daru/.config/nnn/plugins/nuke"
 export NNN_OPENWITH="/home/daru/.config/nnn/plugins/openwith"
 
-NNN_PLUG='?:help;
+NNN_PLUG='
 a:mtpmount;
 c:.cbcp;
 d:diffs;
@@ -29,6 +29,7 @@ F:fzdo;
 g:gpge;
 G:gpgd;
 h:http-server;
+H:help;
 i:imgur;
 j:autojump;
 k:kdeconnect;
